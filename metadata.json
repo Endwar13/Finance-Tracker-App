@@ -1,0 +1,8 @@
+{
+  "name": "KasLedger — Multi-Tenant Finance Tracker",
+  "description": "Platform pencatatan keluar masuk anggaran organisasi berbasis peran dengan skema field dinamis, persetujuan koreksi, audit log permanen, dan ekspor Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
