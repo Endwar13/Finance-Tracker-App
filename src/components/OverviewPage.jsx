@@ -70,7 +70,7 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
       <div className="bg-base-100 border border-base-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-sm font-semibold text-base-content">Filter Rentang Waktu KPI</h2>
-          <p className="text-xs text-slate-500">Angka pemasukan, pengeluaran, dan saldo bersih menyesuaikan periode aktif.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Angka pemasukan, pengeluaran, dan saldo bersih menyesuaikan periode aktif.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -86,7 +86,9 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
                 key={opt.id}
                 type="button"
                 className={`btn btn-xs join-item border-0 whitespace-nowrap ${
-                  rangePreset === opt.id ? 'bg-base-100 text-primary font-semibold shadow-sm' : 'btn-ghost text-slate-600'
+                  rangePreset === opt.id
+                    ? 'bg-base-100 text-primary font-semibold shadow-sm'
+                    : 'btn-ghost text-slate-600 dark:text-slate-300'
                 }`}
                 onClick={() => setRangePreset(opt.id)}
               >
@@ -104,7 +106,7 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
               />
-              <span className="text-xs text-slate-400">s/d</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500">s/d</span>
               <input
                 type="date"
                 aria-label="Tanggal akhir KPI"
@@ -116,7 +118,7 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
           )}
 
           {rangePreset !== 'all' && (
-            <button type="button" className="btn btn-ghost btn-xs text-slate-600" onClick={handleReset}>
+            <button type="button" className="btn btn-ghost btn-xs text-slate-600 dark:text-slate-300" onClick={handleReset}>
               <RotateCcw className="w-3.5 h-3.5" />
               Reset
             </button>
@@ -135,15 +137,15 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4"
+            className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <AlertOctagon className="w-5 h-5 text-amber-600 shrink-0" />
+              <AlertOctagon className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-amber-900">
+                <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
                   {pendingCorrections.length} Laporan Salah Input Menunggu Koreksi Admin
                 </p>
-                <p className="text-xs text-amber-700">
+                <p className="text-xs text-amber-700 dark:text-amber-300">
                   {user?.role === 'Admin'
                     ? 'Silakan tinjau, setujui dengan perubahan data, atau tolak pengajuan koreksi.'
                     : 'Pengajuan koreksi sedang menunggu persetujuan Admin organisasi.'}
@@ -167,7 +169,7 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
         <div className="px-6 py-4 border-b border-base-300 flex items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-base font-bold text-base-content">Transaksi Terbaru</h2>
-            <p className="text-xs text-slate-500">5 aktivitas anggaran terakhir pada periode aktif</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">5 aktivitas anggaran terakhir pada periode aktif</p>
           </div>
           <div className="flex items-center gap-2">
             {(user?.role === 'Admin' || user?.role === 'User') && (
@@ -199,13 +201,13 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
           </div>
         ) : recentTx.length === 0 ? (
           <div className="p-10 text-center space-y-2">
-            <p className="text-sm font-medium text-slate-700">Belum ada transaksi pada periode ini.</p>
-            <p className="text-xs text-slate-500">Ubah filter rentang waktu atau catat transaksi baru.</p>
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Belum ada transaksi pada periode ini.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Ubah filter rentang waktu atau catat transaksi baru.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="table table-sm w-full">
-              <thead className="bg-base-200 text-slate-600 text-xs">
+              <thead className="bg-base-200 text-slate-600 dark:text-slate-300 text-xs">
                 <tr>
                   <th>Tanggal</th>
                   <th>UUID Transaksi</th>
@@ -218,23 +220,23 @@ export default function OverviewPage({ onNavigate, refreshTrigger }) {
               <tbody>
                 {recentTx.map((tx) => (
                   <tr key={tx.id} className="hover:bg-base-200/50">
-                    <td className="text-xs font-mono text-slate-600 whitespace-nowrap">
+                    <td className="text-xs font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
                       {new Date(tx.transaction_date).toLocaleString('id-ID', {
                         dateStyle: 'medium',
                         timeStyle: 'short',
                       })}
                     </td>
-                    <td className="text-xs font-mono text-slate-500">{tx.id.slice(0, 8)}...</td>
+                    <td className="text-xs font-mono text-slate-500 dark:text-slate-400">{tx.id.slice(0, 8)}...</td>
                     <td className="text-xs font-semibold">
-                      <span className={tx.type === 'Pemasukan' ? 'text-emerald-700' : 'text-red-600'}>
+                      <span className={tx.type === 'Pemasukan' ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}>
                         {tx.type}
                       </span>
                     </td>
                     <td className="text-xs font-mono font-semibold text-right whitespace-nowrap">
                       {formatIDR(tx.amount)}
                     </td>
-                    <td className="text-xs text-slate-700">{tx.created_by_username || '-'}</td>
-                    <td className="text-xs text-slate-600">
+                    <td className="text-xs text-slate-700 dark:text-slate-200">{tx.created_by_username || '-'}</td>
+                    <td className="text-xs text-slate-600 dark:text-slate-300">
                       {tx.edit_status === 'edited' ? 'Edited' : 'Not Edited'}
                       {tx.correction_status !== 'none' ? ` · ${tx.correction_status}` : ''}
                     </td>

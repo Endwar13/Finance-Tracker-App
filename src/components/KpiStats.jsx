@@ -36,14 +36,14 @@ export default function KpiStats({ kpi, loading, rangeLabel = 'Semua Periode' })
         transition={{ duration: 0.2, delay: 0.02, ease: [0.16, 1, 0.3, 1] }}
         className="stat px-6 py-5"
       >
-        <div className="stat-figure text-emerald-600 bg-emerald-50 p-2.5 rounded-lg">
+        <div className="stat-figure text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 p-2.5 rounded-lg">
           <ArrowDownLeft className="w-5 h-5" />
         </div>
-        <div className="stat-title text-slate-600 font-medium text-xs">Total Pemasukan</div>
-        <div className="stat-value text-emerald-700 font-mono text-2xl sm:text-3xl font-bold mt-1" data-testid="kpi-income">
+        <div className="stat-title text-slate-600 dark:text-slate-300 font-medium text-xs">Total Pemasukan</div>
+        <div className="stat-value text-emerald-700 dark:text-emerald-400 font-mono text-2xl sm:text-3xl font-bold mt-1" data-testid="kpi-income">
           {formatIDR(totalIncome)}
         </div>
-        <div className="stat-desc text-slate-500 mt-1 text-xs">
+        <div className="stat-desc text-slate-500 dark:text-slate-400 mt-1 text-xs">
           Periode: {rangeLabel}
         </div>
       </motion.div>
@@ -54,14 +54,14 @@ export default function KpiStats({ kpi, loading, rangeLabel = 'Semua Periode' })
         transition={{ duration: 0.2, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         className="stat px-6 py-5"
       >
-        <div className="stat-figure text-red-600 bg-red-50 p-2.5 rounded-lg">
+        <div className="stat-figure text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/50 p-2.5 rounded-lg">
           <ArrowUpRight className="w-5 h-5" />
         </div>
-        <div className="stat-title text-slate-600 font-medium text-xs">Total Pengeluaran</div>
-        <div className="stat-value text-red-600 font-mono text-2xl sm:text-3xl font-bold mt-1" data-testid="kpi-expense">
+        <div className="stat-title text-slate-600 dark:text-slate-300 font-medium text-xs">Total Pengeluaran</div>
+        <div className="stat-value text-red-600 dark:text-red-400 font-mono text-2xl sm:text-3xl font-bold mt-1" data-testid="kpi-expense">
           {formatIDR(totalExpense)}
         </div>
-        <div className="stat-desc text-slate-500 mt-1 text-xs">
+        <div className="stat-desc text-slate-500 dark:text-slate-400 mt-1 text-xs">
           Periode: {rangeLabel}
         </div>
       </motion.div>
@@ -72,19 +72,19 @@ export default function KpiStats({ kpi, loading, rangeLabel = 'Semua Periode' })
         transition={{ duration: 0.2, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="stat px-6 py-5"
       >
-        <div className="stat-figure text-primary bg-sky-50 p-2.5 rounded-lg">
+        <div className="stat-figure text-primary bg-sky-50 dark:bg-sky-950/50 p-2.5 rounded-lg">
           <Wallet className="w-5 h-5" />
         </div>
-        <div className="stat-title text-slate-600 font-medium text-xs">Saldo Bersih (Selisih)</div>
+        <div className="stat-title text-slate-600 dark:text-slate-300 font-medium text-xs">Saldo Bersih (Selisih)</div>
         <div
           className={`stat-value font-mono text-2xl sm:text-3xl font-bold mt-1 ${
-            netBalance >= 0 ? 'text-primary' : 'text-red-600'
+            netBalance >= 0 ? 'text-primary' : 'text-red-600 dark:text-red-400'
           }`}
           data-testid="kpi-balance"
         >
           {formatIDR(netBalance)}
         </div>
-        <div className="stat-desc text-slate-500 mt-1 text-xs">
+        <div className="stat-desc text-slate-500 dark:text-slate-400 mt-1 text-xs">
           {count} transaksi tercatat
         </div>
       </motion.div>

@@ -10,6 +10,7 @@ import {
   authenticateRequest,
   signAuthToken,
   verifyAuthToken,
+  parseAllCookies,
   setSessionCookie,
   clearSessionCookie,
   createOAuthState,
@@ -366,15 +367,18 @@ export function registerApiRoutes(app: express.Express): void {
   });
 
   app.get('/api/auth/session', async (req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
     try {
       const authHeader = req.headers.authorization;
       let token: string | null = null;
       if (authHeader && authHeader.startsWith('Bearer ')) {
         token = authHeader.slice(7).trim();
       } else {
-        const cookieHeader = req.headers.cookie || '';
-        const match = cookieHeader.match(/(?:^|;\s*)ft_session=([^;]+)/);
-        if (match) token = decodeURIComponent(match[1]);
+        const cookieCandidates = parseAllCookies(req.headers.cookie, 'ft_session');
+        if (cookieCandidates.length > 0) {
+          token = cookieCandidates.find((c) => Boolean(verifyAuthToken(c))) || cookieCandidates[0];
+        }
       }
 
       if (!token) {
@@ -439,6 +443,7 @@ export function registerApiRoutes(app: express.Express): void {
         username: String(userRow.username),
         role: userRow.role as Role,
       });
+      setSessionCookie(req, res, freshToken);
       res.json({ authenticated: true, token: freshToken, user: safeUser });
     } catch (err) {
       handleRouteError(res, 'Session check error', err, 'Gagal memeriksa sesi.');
@@ -446,6 +451,8 @@ export function registerApiRoutes(app: express.Express): void {
   });
 
   app.get('/api/auth/me', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
     try {
       const supabase = getSupabase();
       const [userRes, orgRes] = await Promise.all([

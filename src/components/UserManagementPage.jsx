@@ -119,14 +119,14 @@ export default function UserManagementPage() {
       {/* Create User Form */}
       <div className="lg:col-span-4 bg-base-100 border border-base-300 rounded-xl p-6">
         <h2 className="font-display text-base font-bold text-base-content mb-1">Daftarkan Anggota Baru</h2>
-        <p className="text-xs text-slate-500 mb-5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
           Admin dapat mendaftarkan akun Leader atau User baru untuk organisasi {currentUser?.organization_name}.
         </p>
 
         <form onSubmit={handleCreateUser} className="space-y-4">
           <div className="form-control">
             <label htmlFor="new-user-name" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-700">Username</span>
+              <span className="label-text text-xs font-medium text-slate-700 dark:text-slate-200">Username</span>
             </label>
             <input
               id="new-user-name"
@@ -141,7 +141,7 @@ export default function UserManagementPage() {
 
           <div className="form-control">
             <label htmlFor="new-user-role" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-700">Role</span>
+              <span className="label-text text-xs font-medium text-slate-700 dark:text-slate-200">Role</span>
             </label>
             <select
               id="new-user-role"
@@ -156,7 +156,7 @@ export default function UserManagementPage() {
 
           <div className="form-control">
             <label htmlFor="new-user-pw" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-700">Password Awal</span>
+              <span className="label-text text-xs font-medium text-slate-700 dark:text-slate-200">Password Awal</span>
             </label>
             <input
               id="new-user-pw"
@@ -180,7 +180,7 @@ export default function UserManagementPage() {
       <div className="lg:col-span-8 bg-base-100 border border-base-300 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-base-300">
           <h2 className="font-display text-base font-bold text-base-content">Daftar Pengguna Organisasi</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Menonaktifkan akun tidak akan menghapus riwayat transaksi yang pernah dicatat pengguna tersebut.
           </p>
         </div>
@@ -194,7 +194,7 @@ export default function UserManagementPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="table table-sm w-full">
-              <thead className="bg-base-200 text-slate-600 text-xs">
+              <thead className="bg-base-200 text-slate-600 dark:text-slate-300 text-xs">
                 <tr>
                   <th>Username</th>
                   <th>Role</th>
@@ -211,12 +211,12 @@ export default function UserManagementPage() {
                     <tr key={u.id} className="hover:bg-base-200/50">
                       <td className="font-medium text-sm text-base-content">
                         {u.username}
-                        {isSelf ? <span className="text-xs text-slate-400 ml-1">(Anda)</span> : null}
+                        {isSelf ? <span className="text-xs text-slate-400 dark:text-slate-500 ml-1">(Anda)</span> : null}
                       </td>
-                      <td className="text-xs font-semibold text-slate-700">{u.role}</td>
-                      <td className="text-xs text-slate-500">{u.google_email || '-'}</td>
+                      <td className="text-xs font-semibold text-slate-700 dark:text-slate-200">{u.role}</td>
+                      <td className="text-xs text-slate-500 dark:text-slate-400">{u.google_email || '-'}</td>
                       <td className="text-xs font-semibold">
-                        <span className={active ? 'text-emerald-700' : 'text-red-600'}>
+                        <span className={active ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}>
                           {active ? 'Aktif' : 'Nonaktif'}
                         </span>
                       </td>
@@ -237,8 +237,8 @@ export default function UserManagementPage() {
                             type="button"
                             className={`btn btn-xs ${
                               active
-                                ? 'btn-outline border-red-300 text-red-600 hover:bg-red-50'
-                                : 'btn-outline border-emerald-300 text-emerald-700 hover:bg-emerald-50'
+                                ? 'btn-outline border-red-300 dark:border-red-700 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40'
+                                : 'btn-outline border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
                             }`}
                             onClick={() => setToggleTarget(u)}
                           >
@@ -275,7 +275,7 @@ export default function UserManagementPage() {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Reset Password Pengguna</h3>
-              <p className="text-xs text-slate-500 mt-1">Username: {resetTarget.username}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Username: {resetTarget.username}</p>
               <form onSubmit={handleResetPassword} className="space-y-4 mt-4">
                 <div className="form-control">
                   <label htmlFor="reset-pw-input" className="label py-1">
@@ -332,7 +332,7 @@ export default function UserManagementPage() {
               <h3 className="font-display text-base font-bold text-base-content">
                 {toggleTarget.is_active ? 'Konfirmasi Nonaktifkan Akun' : 'Konfirmasi Aktifkan Akun'}
               </h3>
-              <p className="text-sm text-slate-600 mt-2">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
                 {toggleTarget.is_active
                   ? `Apakah Anda yakin ingin menonaktifkan akun "${toggleTarget.username}"? Pengguna ini tidak akan bisa login, namun seluruh riwayat transaksinya tetap tersimpan.`
                   : `Apakah Anda yakin ingin mengaktifkan kembali akun "${toggleTarget.username}"?`}

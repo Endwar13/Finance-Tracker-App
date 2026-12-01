@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=skyledger-dark], [data-theme=skyledger-dark] *));
+
 @plugin "daisyui" {
-  themes: skyledger --default;
+  themes: skyledger --default, skyledger-dark;
 }
 
 @plugin "daisyui/theme" {
@@ -46,11 +48,52 @@
   --noise: 0;
 }
 
+@plugin "daisyui/theme" {
+  name: "skyledger-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0f172a;
+  --color-base-200: #0b1120;
+  --color-base-300: #1e293b;
+  --color-base-content: #f1f5f9;
+
+  --color-primary: #38bdf8;
+  --color-primary-content: #082f49;
+
+  --color-secondary: #0284c7;
+  --color-secondary-content: #f0f9ff;
+
+  --color-accent: #7dd3fc;
+  --color-accent-content: #082f49;
+
+  --color-neutral: #1e293b;
+  --color-neutral-content: #f8fafc;
+
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 @layer base {
   body {
     font-family: "DM Sans", system-ui, -apple-system, sans-serif;
-    background-color: #f4f7fa;
-    color: #0f172a;
   }
 
   h1, h2, h3, h4, .font-display {

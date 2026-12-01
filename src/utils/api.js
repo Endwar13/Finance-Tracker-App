@@ -26,6 +26,7 @@ export async function apiRequest(path, options = {}) {
     ...options,
     headers,
     credentials: 'include',
+    cache: 'no-store',
     body:
       options.body !== undefined && typeof options.body !== 'string' && !(options.body instanceof FormData)
         ? JSON.stringify(options.body)

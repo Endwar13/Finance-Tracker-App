@@ -95,3 +95,15 @@ test('sanitizeSpreadsheetCell prevents formula injection and buildExportFilename
     'Laporan_Keuangan_Nusantara_Tech_20261101_20261127.xlsx'
   );
 });
+
+import { THEME_DARK, THEME_LIGHT, normalizeTheme, resolveInitialTheme, toggleThemeValue } from './themeLogic.js';
+
+test('themeLogic resolves initial theme and toggles deterministically', () => {
+  assert.equal(normalizeTheme('skyledger-dark'), THEME_DARK);
+  assert.equal(normalizeTheme('unknown'), THEME_LIGHT);
+  assert.equal(resolveInitialTheme(null, false), THEME_LIGHT);
+  assert.equal(resolveInitialTheme(null, true), THEME_DARK);
+  assert.equal(resolveInitialTheme(THEME_LIGHT, true), THEME_LIGHT);
+  assert.equal(toggleThemeValue(THEME_LIGHT), THEME_DARK);
+  assert.equal(toggleThemeValue(THEME_DARK), THEME_LIGHT);
+});

@@ -223,7 +223,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
       <div className="bg-base-100 border border-base-300 rounded-xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               aria-label="Cari transaksi berdasarkan UUID, username, atau data tambahan teks"
@@ -277,7 +277,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-base-300">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-500">Rentang Waktu:</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Rentang Waktu:</span>
             <div className="join border border-base-300 rounded-lg bg-base-200 p-0.5">
               {[
                 { id: 'all', label: 'Semua' },
@@ -290,7 +290,9 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                   key={opt.id}
                   type="button"
                   className={`btn btn-xs join-item border-0 whitespace-nowrap ${
-                    rangePreset === opt.id ? 'bg-base-100 text-primary font-semibold shadow-sm' : 'btn-ghost text-slate-600'
+                    rangePreset === opt.id
+                      ? 'bg-base-100 text-primary font-semibold shadow-sm'
+                      : 'btn-ghost text-slate-600 dark:text-slate-300'
                   }`}
                   onClick={() => {
                     setRangePreset(opt.id);
@@ -314,7 +316,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                     setPage(1);
                   }}
                 />
-                <span className="text-xs text-slate-400">s/d</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500">s/d</span>
                 <input
                   type="date"
                   aria-label="Tanggal akhir filter"
@@ -329,7 +331,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
             )}
           </div>
 
-          <span className="text-xs text-slate-500 font-mono">
+          <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
             Menampilkan {items.length} dari {total} transaksi
           </span>
         </div>
@@ -345,8 +347,8 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
           </div>
         ) : items.length === 0 ? (
           <div className="p-12 text-center space-y-3" data-testid="history-empty">
-            <p className="font-display text-base font-semibold text-slate-700">Data transaksi tidak ditemukan</p>
-            <p className="text-xs text-slate-500">
+            <p className="font-display text-base font-semibold text-slate-700 dark:text-slate-200">Data transaksi tidak ditemukan</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Coba ubah kata kunci pencarian atau reset filter rentang waktu dan status.
             </p>
             <button type="button" className="btn btn-outline btn-sm border-base-300" onClick={resetFilters}>
@@ -357,7 +359,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
         ) : (
           <div className="overflow-x-auto">
             <table className="table table-sm w-full">
-              <thead className="bg-base-200 text-slate-600 text-xs">
+              <thead className="bg-base-200 text-slate-600 dark:text-slate-300 text-xs">
                 <tr>
                   <th>UUID &amp; Tanggal</th>
                   <th>Tipe</th>
@@ -380,18 +382,18 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                   return (
                     <tr key={tx.id} className="hover:bg-base-200/50">
                       <td className="whitespace-nowrap">
-                        <div className="flex items-center gap-1 font-mono text-[11px] text-slate-500">
+                        <div className="flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                           <span>{tx.id.slice(0, 8)}...</span>
                           <button
                             type="button"
-                            className="btn btn-ghost btn-xs btn-square text-slate-400 hover:text-primary"
+                            className="btn btn-ghost btn-xs btn-square text-slate-400 dark:text-slate-500 hover:text-primary"
                             aria-label={`Salin UUID ${tx.id}`}
                             onClick={() => copyUuid(tx.id)}
                           >
                             <Copy className="w-3 h-3" />
                           </button>
                         </div>
-                        <div className="text-xs font-mono text-slate-700">
+                        <div className="text-xs font-mono text-slate-700 dark:text-slate-200">
                           {new Date(tx.transaction_date).toLocaleString('id-ID', {
                             dateStyle: 'medium',
                             timeStyle: 'short',
@@ -400,7 +402,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                       </td>
 
                       <td className="text-xs font-semibold whitespace-nowrap">
-                        <span className={tx.type === 'Pemasukan' ? 'text-emerald-700' : 'text-red-600'}>
+                        <span className={tx.type === 'Pemasukan' ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}>
                           {tx.type}
                         </span>
                       </td>
@@ -423,7 +425,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                           }
                         }
                         return (
-                          <td key={f.id} className="text-xs text-slate-700 max-w-[130px] truncate" title={formatted}>
+                          <td key={f.id} className="text-xs text-slate-700 dark:text-slate-200 max-w-[130px] truncate" title={formatted}>
                             {formatted}
                           </td>
                         );
@@ -431,7 +433,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
 
                       <td className="text-xs whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
-                          <span className={tx.edit_status === 'edited' ? 'font-semibold text-primary' : 'text-slate-500'}>
+                          <span className={tx.edit_status === 'edited' ? 'font-semibold text-primary' : 'text-slate-500 dark:text-slate-400'}>
                             {tx.edit_status === 'edited' ? 'Edited' : 'Not Edited'}
                           </span>
                           {tx.edit_status === 'edited' && (
@@ -449,10 +451,10 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                           <div
                             className={`text-[11px] font-medium ${
                               tx.correction_status === 'Menunggu Koreksi Admin'
-                                ? 'text-amber-700'
+                                ? 'text-amber-700 dark:text-amber-400'
                                 : tx.correction_status === 'Selesai'
-                                  ? 'text-emerald-700'
-                                  : 'text-red-600'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
+                                  : 'text-red-600 dark:text-red-400'
                             }`}
                           >
                             {tx.correction_status}
@@ -460,10 +462,10 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                         )}
                       </td>
 
-                      <td className="text-xs text-slate-600 whitespace-nowrap">
+                      <td className="text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
                         <div>{tx.created_by_username || '-'}</div>
                         {tx.edited_by_username && (
-                          <div className="text-[11px] text-slate-400">Edit: {tx.edited_by_username}</div>
+                          <div className="text-[11px] text-slate-400 dark:text-slate-500">Edit: {tx.edited_by_username}</div>
                         )}
                       </td>
 
@@ -471,7 +473,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                         {canReport ? (
                           <button
                             type="button"
-                            className="btn btn-outline btn-xs border-amber-300 text-amber-800 hover:bg-amber-50 whitespace-nowrap"
+                            className="btn btn-outline btn-xs border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 whitespace-nowrap"
                             onClick={() => {
                               setReportTx(tx);
                               setReportReason('');
@@ -481,7 +483,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                             Lapor Salah Input
                           </button>
                         ) : (
-                          <span className="text-[11px] text-slate-400">—</span>
+                          <span className="text-[11px] text-slate-400 dark:text-slate-500">—</span>
                         )}
                       </td>
                     </tr>
@@ -495,7 +497,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
         {/* Pagination Controls */}
         {totalPages > 1 && (
           <div className="px-4 py-3 border-t border-base-300 flex items-center justify-between">
-            <span className="text-xs text-slate-500 font-mono">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
               Halaman {page} dari {totalPages}
             </span>
             <div className="join">
@@ -541,13 +543,13 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Lapor Salah Input Transaksi</h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 UUID: <span className="font-mono">{reportTx.id}</span> · Nominal: {formatIDR(reportTx.amount)}
               </p>
               <form onSubmit={handleReportSubmit} className="space-y-4 mt-4">
                 <div className="form-control">
                   <label htmlFor="report-reason" className="label py-1">
-                    <span className="label-text font-medium text-slate-700">Detail / Alasan Kesalahan Input</span>
+                    <span className="label-text font-medium text-slate-700 dark:text-slate-200">Detail / Alasan Kesalahan Input</span>
                   </label>
                   <textarea
                     id="report-reason"
@@ -598,7 +600,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Riwayat Perubahan Transaksi</h3>
-              <p className="text-xs text-slate-500 font-mono mt-1">UUID: {editHistoryTx.id}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">UUID: {editHistoryTx.id}</p>
 
               <div className="mt-4 space-y-4 max-h-[60vh] overflow-y-auto">
                 {loadingEditLogs ? (
@@ -606,11 +608,11 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                     <span className="loading loading-spinner loading-md text-primary" />
                   </div>
                 ) : editLogs.length === 0 ? (
-                  <p className="text-xs text-slate-500">Tidak ada log perubahan ditemukan.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Tidak ada log perubahan ditemukan.</p>
                 ) : (
                   editLogs.map((log) => (
                     <div key={log.id} className="border border-base-300 rounded-lg p-4 space-y-3 bg-base-200/40">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                         <span>
                           Diubah oleh: <strong className="text-base-content">{log.edited_by_username}</strong>
                         </span>
@@ -619,19 +621,19 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
                         </span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className="bg-red-50/70 border border-red-200 rounded p-3 space-y-1">
-                          <p className="font-semibold text-red-800">Sebelum (Old Value)</p>
+                        <div className="bg-red-50/70 dark:bg-red-950/35 border border-red-200 dark:border-red-900/60 rounded p-3 space-y-1">
+                          <p className="font-semibold text-red-800 dark:text-red-300">Sebelum (Old Value)</p>
                           <p className="font-mono">Nominal: {formatIDR(log.old_value?.amount)}</p>
                           <p>Tipe: {log.old_value?.type}</p>
-                          <pre className="text-[11px] font-mono whitespace-pre-wrap text-slate-700 mt-1">
+                          <pre className="text-[11px] font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-200 mt-1">
                             {JSON.stringify(log.old_value?.custom_data || {}, null, 2)}
                           </pre>
                         </div>
-                        <div className="bg-emerald-50/70 border border-emerald-200 rounded p-3 space-y-1">
-                          <p className="font-semibold text-emerald-800">Sesudah (New Value)</p>
+                        <div className="bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-900/60 rounded p-3 space-y-1">
+                          <p className="font-semibold text-emerald-800 dark:text-emerald-300">Sesudah (New Value)</p>
                           <p className="font-mono">Nominal: {formatIDR(log.new_value?.amount)}</p>
                           <p>Tipe: {log.new_value?.type}</p>
-                          <pre className="text-[11px] font-mono whitespace-pre-wrap text-slate-700 mt-1">
+                          <pre className="text-[11px] font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-200 mt-1">
                             {JSON.stringify(log.new_value?.custom_data || {}, null, 2)}
                           </pre>
                         </div>
@@ -670,7 +672,7 @@ export default function TransactionHistoryPage({ refreshTrigger, onCorrectionSub
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Pilih Rentang Tanggal Ekspor (.xlsx)</h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Untuk menjaga performa server, ekspor spreadsheet dibatasi maksimal 30 hari per unduhan.
               </p>
 

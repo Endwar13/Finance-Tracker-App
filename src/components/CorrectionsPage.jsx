@@ -149,7 +149,7 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
       <div className="bg-base-100 border border-base-300 rounded-xl p-6">
         <div className="pb-4 border-b border-base-300 mb-4">
           <h2 className="font-display text-lg font-bold text-base-content">Daftar Pengajuan Koreksi Transaksi</h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {isAdmin
               ? 'Tinjau laporan salah input dari User/Leader, setujui dengan pengeditan data, atau tolak dengan catatan.'
               : 'Pantau status laporan salah input yang telah diajukan oleh anggota organisasi.'}
@@ -164,8 +164,8 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
           </div>
         ) : corrections.length === 0 ? (
           <div className="py-10 text-center space-y-1">
-            <p className="text-sm font-medium text-slate-700">Belum ada pengajuan koreksi transaksi.</p>
-            <p className="text-xs text-slate-500">Laporan salah input dari halaman Riwayat Transaksi akan muncul di sini.</p>
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Belum ada pengajuan koreksi transaksi.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Laporan salah input dari halaman Riwayat Transaksi akan muncul di sini.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -179,7 +179,7 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <span className="font-mono">TX: {c.transaction_id}</span>
                       <span>·</span>
                       <span>Pelapor: {c.reported_by_username}</span>
@@ -196,23 +196,23 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
                   <span
                     className={`text-xs font-semibold px-2.5 py-1 rounded ${
                       c.status === 'Menunggu Koreksi Admin'
-                        ? 'bg-amber-100 text-amber-800'
+                        ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300'
                         : c.status === 'Disetujui'
-                          ? 'bg-emerald-100 text-emerald-800'
-                          : 'bg-red-100 text-red-700'
+                          ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300'
+                          : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'
                     }`}
                   >
                     {c.status}
                   </span>
                 </div>
 
-                <div className="bg-base-100 border border-base-300 rounded-lg p-3 text-sm text-slate-700">
-                  <p className="text-xs font-semibold text-slate-500 mb-1">Alasan Laporan:</p>
+                <div className="bg-base-100 border border-base-300 rounded-lg p-3 text-sm text-slate-700 dark:text-slate-200">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Alasan Laporan:</p>
                   <p>{c.reason}</p>
                 </div>
 
                 {c.admin_note && (
-                  <div className="text-xs text-slate-600">
+                  <div className="text-xs text-slate-600 dark:text-slate-300">
                     <span className="font-semibold">Catatan Admin ({c.resolved_by_username || 'Admin'}):</span>{' '}
                     {c.admin_note}
                   </div>
@@ -230,7 +230,7 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
                     </button>
                     <button
                       type="button"
-                      className="btn btn-outline btn-sm border-red-300 text-red-600 hover:bg-red-50"
+                      className="btn btn-outline btn-sm border-red-300 dark:border-red-700 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
                       onClick={() => {
                         setRejectingCorr(c);
                         setRejectNote('');
@@ -266,7 +266,7 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Setujui &amp; Edit Data Transaksi</h3>
-              <p className="text-xs text-slate-500 font-mono mt-1">UUID: {editingCorr.transaction_id}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1">UUID: {editingCorr.transaction_id}</p>
 
               {editError && (
                 <div role="alert" className="alert alert-error text-white text-xs py-2 mt-3">
@@ -394,7 +394,7 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Konfirmasi Perubahan Transaksi</h3>
-              <p className="text-sm text-slate-600 mt-2">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
                 Apakah Anda yakin ingin menyimpan perubahan transaksi ini? Nilai sebelum dan sesudah edit akan dicatat permanen
                 ke dalam <span className="font-mono text-xs">transaction_edit_logs</span> dan status transaksi berubah menjadi{' '}
                 <strong>edited</strong>.
@@ -446,13 +446,13 @@ export default function CorrectionsPage({ onResolved, refreshTrigger }) {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <h3 className="font-display text-base font-bold text-base-content">Tolak Laporan Koreksi</h3>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Data transaksi tetap dipertahankan dengan status edit sebelumnya.
               </p>
               <form onSubmit={handleRejectSubmit} className="space-y-4 mt-4">
                 <div className="form-control">
                   <label htmlFor="reject-note" className="label py-1">
-                    <span className="label-text font-medium text-slate-700">Alasan Penolakan (Wajib)</span>
+                    <span className="label-text font-medium text-slate-700 dark:text-slate-200">Alasan Penolakan (Wajib)</span>
                   </label>
                   <textarea
                     id="reject-note"

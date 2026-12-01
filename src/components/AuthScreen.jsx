@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { validatePassword } from '../utils/financeLogic.js';
 import { apiRequest } from '../utils/api.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function AuthScreen() {
   const { login, registerOrg } = useAuth();
@@ -107,6 +108,9 @@ export default function AuthScreen() {
 
   return (
     <div className="min-h-screen bg-base-200 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl w-full mx-auto mb-4 flex justify-end">
+        <ThemeToggle showLabel />
+      </div>
       <div className="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left Context Panel */}
         <motion.div
@@ -122,19 +126,19 @@ export default function AuthScreen() {
               </div>
               <div>
                 <h1 className="font-display text-xl font-bold text-base-content leading-tight">KasLedger</h1>
-                <p className="text-xs text-slate-500">Multi-Tenant Finance Tracker</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Multi-Tenant Finance Tracker</p>
               </div>
             </div>
 
             <h2 className="font-display text-2xl font-bold text-base-content leading-snug mb-3 text-balance">
               Pencatatan anggaran organisasi yang transparan dan terkendali.
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
+            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
               Kelola arus kas pemasukan dan pengeluaran organisasi Anda dengan pembagian peran Admin, Leader, dan User,
               kolom dinamis, persetujuan koreksi berjejak audit, serta ekspor laporan Excel.
             </p>
 
-            <div className="space-y-3 border-t border-base-300 pt-5 text-sm text-slate-700">
+            <div className="space-y-3 border-t border-base-300 pt-5 text-sm text-slate-700 dark:text-slate-200">
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span>Isolasi data per organisasi dan log audit permanen (tidak dapat dihapus).</span>
@@ -152,32 +156,32 @@ export default function AuthScreen() {
 
           {/* Demo Organization Quick Fill */}
           <div className="mt-8 pt-5 border-t border-base-300">
-            <p className="text-xs font-semibold text-slate-500 mb-2.5">Akun Demo Siap Uji (Klik untuk isi form)</p>
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2.5">Akun Demo Siap Uji (Klik untuk isi form)</p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                className="btn btn-xs btn-outline border-base-300 text-slate-700 hover:bg-sky-50 hover:border-primary justify-start font-normal"
+                className="btn btn-xs btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-base-content hover:border-primary justify-start font-normal"
                 onClick={() => fillDemo('Nusantara Tech', 'admin', 'Nusantara@2026')}
               >
                 Nusantara · Admin
               </button>
               <button
                 type="button"
-                className="btn btn-xs btn-outline border-base-300 text-slate-700 hover:bg-sky-50 hover:border-primary justify-start font-normal"
+                className="btn btn-xs btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-base-content hover:border-primary justify-start font-normal"
                 onClick={() => fillDemo('Nusantara Tech', 'leader_budi', 'Nusantara@2026')}
               >
                 Nusantara · Leader
               </button>
               <button
                 type="button"
-                className="btn btn-xs btn-outline border-base-300 text-slate-700 hover:bg-sky-50 hover:border-primary justify-start font-normal"
+                className="btn btn-xs btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-base-content hover:border-primary justify-start font-normal"
                 onClick={() => fillDemo('Nusantara Tech', 'staf_siti', 'Nusantara@2026')}
               >
                 Nusantara · User
               </button>
               <button
                 type="button"
-                className="btn btn-xs btn-outline border-base-300 text-slate-700 hover:bg-sky-50 hover:border-primary justify-start font-normal"
+                className="btn btn-xs btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-sky-950/50 hover:text-base-content hover:border-primary justify-start font-normal"
                 onClick={() => fillDemo('Cahaya Logistik', 'admin', 'Cahaya@2026')}
               >
                 Cahaya Logistik · Admin
@@ -198,7 +202,7 @@ export default function AuthScreen() {
               type="button"
               role="tab"
               aria-selected={mode === 'login'}
-              className={`tab flex-1 font-medium text-sm ${mode === 'login' ? 'tab-active bg-base-100 text-primary font-semibold' : 'text-slate-600'}`}
+              className={`tab flex-1 font-medium text-sm ${mode === 'login' ? 'tab-active bg-base-100 text-primary font-semibold' : 'text-slate-600 dark:text-slate-300'}`}
               onClick={() => {
                 setMode('login');
                 setErrorMsg('');
@@ -210,7 +214,7 @@ export default function AuthScreen() {
               type="button"
               role="tab"
               aria-selected={mode === 'register'}
-              className={`tab flex-1 font-medium text-sm ${mode === 'register' ? 'tab-active bg-base-100 text-primary font-semibold' : 'text-slate-600'}`}
+              className={`tab flex-1 font-medium text-sm ${mode === 'register' ? 'tab-active bg-base-100 text-primary font-semibold' : 'text-slate-600 dark:text-slate-300'}`}
               onClick={() => {
                 setMode('register');
                 setErrorMsg('');
@@ -228,10 +232,10 @@ export default function AuthScreen() {
           )}
 
           {oauthInfo && (
-            <div role="alert" className="alert bg-sky-50 border border-sky-200 text-slate-800 text-xs mb-5 flex flex-col items-start gap-1">
-              <p className="font-semibold text-sky-900">Google OAuth Belum Dikonfigurasi</p>
+            <div role="alert" className="alert bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-slate-800 dark:text-slate-200 text-xs mb-5 flex flex-col items-start gap-1">
+              <p className="font-semibold text-sky-900 dark:text-sky-200">Google OAuth Belum Dikonfigurasi</p>
               <p>{oauthInfo.message}</p>
-              <p className="font-mono text-[11px] bg-white px-2 py-1 rounded border border-sky-200 break-all">
+              <p className="font-mono text-[11px] bg-white dark:bg-base-200 px-2 py-1 rounded border border-sky-200 dark:border-sky-800 break-all">
                 Redirect URI: {oauthInfo.redirectUri}
               </p>
             </div>
@@ -250,7 +254,7 @@ export default function AuthScreen() {
               >
               <div className="form-control">
                 <label htmlFor="login-org" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">Nama Organisasi</span>
+                  <span className="label-text font-medium text-slate-700 dark:text-slate-200">Nama Organisasi</span>
                 </label>
                 <input
                   id="login-org"
@@ -265,7 +269,7 @@ export default function AuthScreen() {
 
               <div className="form-control">
                 <label htmlFor="login-username" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">Username</span>
+                  <span className="label-text font-medium text-slate-700 dark:text-slate-200">Username</span>
                 </label>
                 <input
                   id="login-username"
@@ -280,7 +284,7 @@ export default function AuthScreen() {
 
               <div className="form-control">
                 <label htmlFor="login-password" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">Password</span>
+                  <span className="label-text font-medium text-slate-700 dark:text-slate-200">Password</span>
                 </label>
                 <div className="relative">
                   <input
@@ -294,7 +298,7 @@ export default function AuthScreen() {
                   />
                   <button
                     type="button"
-                    className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500"
+                    className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400"
                     aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                     onClick={() => setShowPassword((v) => !v)}
                   >
@@ -308,7 +312,7 @@ export default function AuthScreen() {
                 Masuk ke Dashboard
               </button>
 
-              <div className="divider text-xs text-slate-400 my-4">atau</div>
+              <div className="divider text-xs text-slate-400 dark:text-slate-500 my-4">atau</div>
 
               <button
                 type="button"
@@ -348,7 +352,7 @@ export default function AuthScreen() {
             >
               <div className="form-control">
                 <label htmlFor="reg-org" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">Nama Organisasi Unik</span>
+                  <span className="label-text font-medium text-slate-700 dark:text-slate-200">Nama Organisasi Unik</span>
                 </label>
                 <input
                   id="reg-org"
@@ -364,7 +368,7 @@ export default function AuthScreen() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="form-control">
                   <label htmlFor="reg-username" className="label py-1">
-                    <span className="label-text font-medium text-slate-700">Username Admin</span>
+                    <span className="label-text font-medium text-slate-700 dark:text-slate-200">Username Admin</span>
                   </label>
                   <input
                     id="reg-username"
@@ -379,7 +383,7 @@ export default function AuthScreen() {
 
                 <div className="form-control">
                   <label htmlFor="reg-email" className="label py-1">
-                    <span className="label-text font-medium text-slate-700">Email Admin (Notifikasi Keamanan)</span>
+                    <span className="label-text font-medium text-slate-700 dark:text-slate-200">Email Admin (Notifikasi Keamanan)</span>
                   </label>
                   <input
                     id="reg-email"
@@ -395,7 +399,7 @@ export default function AuthScreen() {
 
               <div className="form-control">
                 <label htmlFor="reg-password" className="label py-1">
-                  <span className="label-text font-medium text-slate-700">Password Admin</span>
+                  <span className="label-text font-medium text-slate-700 dark:text-slate-200">Password Admin</span>
                 </label>
                 <div className="relative">
                   <input
@@ -409,7 +413,7 @@ export default function AuthScreen() {
                   />
                   <button
                     type="button"
-                    className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500"
+                    className="btn btn-ghost btn-sm btn-square absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400"
                     aria-label={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
                     onClick={() => setShowPassword((v) => !v)}
                   >
@@ -421,9 +425,9 @@ export default function AuthScreen() {
                   {pwRules.map((rule) => (
                     <div
                       key={rule.label}
-                      className={`flex items-center gap-1.5 ${rule.ok ? 'text-emerald-700 font-medium' : 'text-slate-500'}`}
+                      className={`flex items-center gap-1.5 ${rule.ok ? 'text-emerald-700 dark:text-emerald-400 font-medium' : 'text-slate-500 dark:text-slate-400'}`}
                     >
-                      <CheckCircle2 className={`w-3.5 h-3.5 ${rule.ok ? 'text-emerald-600' : 'text-slate-300'}`} />
+                      <CheckCircle2 className={`w-3.5 h-3.5 ${rule.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-slate-600'}`} />
                       <span>{rule.label}</span>
                     </div>
                   ))}

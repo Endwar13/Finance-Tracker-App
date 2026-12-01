@@ -46,7 +46,7 @@ export default function FinanceTrackerPage({ onCreated }) {
     return (
       <div className="bg-base-100 border border-base-300 rounded-xl p-8 text-center space-y-2">
         <p className="font-display text-base font-bold text-base-content">Akses Terbatas</p>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-slate-600 dark:text-slate-300">
           Role Leader hanya dapat memantau ringkasan KPI, melihat riwayat transaksi, mengekspor laporan, dan mengajukan koreksi.
         </p>
       </div>
@@ -103,7 +103,7 @@ export default function FinanceTrackerPage({ onCreated }) {
       <div className="lg:col-span-8 bg-base-100 border border-base-300 rounded-xl p-6 sm:p-8">
         <div className="mb-6 pb-4 border-b border-base-300">
           <h2 className="font-display text-lg font-bold text-base-content">Catat Transaksi Anggaran Baru</h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Transaksi yang tersimpan bersifat permanen (immutable) dan otomatis menghasilkan UUID unik.
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function FinanceTrackerPage({ onCreated }) {
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
           {/* Transaction Type */}
           <div className="form-control">
-            <span className="label-text font-medium text-slate-700 mb-2 block text-sm">Tipe Transaksi</span>
+            <span className="label-text font-medium text-slate-700 dark:text-slate-200 mb-2 block text-sm">Tipe Transaksi</span>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -126,7 +126,7 @@ export default function FinanceTrackerPage({ onCreated }) {
                 className={`btn justify-center ${
                   type === 'Pemasukan'
                     ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600'
-                    : 'btn-outline border-base-300 text-slate-700'
+                    : 'btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-base-200 hover:text-base-content'
                 }`}
                 onClick={() => setType('Pemasukan')}
               >
@@ -138,7 +138,7 @@ export default function FinanceTrackerPage({ onCreated }) {
                 className={`btn justify-center ${
                   type === 'Pengeluaran'
                     ? 'bg-red-600 hover:bg-red-700 text-white border-red-600'
-                    : 'btn-outline border-base-300 text-slate-700'
+                    : 'btn-outline border-base-300 text-slate-700 dark:text-slate-200 hover:bg-base-200 hover:text-base-content'
                 }`}
                 onClick={() => setType('Pengeluaran')}
               >
@@ -150,7 +150,7 @@ export default function FinanceTrackerPage({ onCreated }) {
           {/* Strict Positive Integer Amount */}
           <div className="form-control">
             <label htmlFor="tx-amount" className="label py-1">
-              <span className="label-text font-medium text-slate-700">Nominal Anggaran (Bilangan Bulat &gt; 0)</span>
+              <span className="label-text font-medium text-slate-700 dark:text-slate-200">Nominal Anggaran (Bilangan Bulat &gt; 0)</span>
               {parsedAmount.valid && (
                 <span className="label-text-alt font-mono font-semibold text-primary">
                   {formatIDR(parsedAmount.value)}
@@ -167,14 +167,14 @@ export default function FinanceTrackerPage({ onCreated }) {
               onChange={(e) => setAmountInput(e.target.value)}
               required
             />
-            <span className="text-xs text-slate-500 mt-1">
+            <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Masukkan angka bulat tanpa titik, koma, atau desimal (contoh: 1500000 untuk Rp 1.500.000).
             </span>
           </div>
 
           {/* Date Mode */}
           <div className="form-control">
-            <span className="label-text font-medium text-slate-700 mb-2 block text-sm">Tanggal &amp; Waktu Transaksi</span>
+            <span className="label-text font-medium text-slate-700 dark:text-slate-200 mb-2 block text-sm">Tanggal &amp; Waktu Transaksi</span>
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <label className="flex items-center gap-2 cursor-pointer text-sm">
                 <input
@@ -219,7 +219,7 @@ export default function FinanceTrackerPage({ onCreated }) {
           <div className="pt-4 border-t border-base-300 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-sm font-bold text-base-content">Data Tambahan (Skema Organisasi)</h3>
-              <span className="text-xs text-slate-500">{fields.length} field aktif</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">{fields.length} field aktif</span>
             </div>
 
             {loadingFields ? (
@@ -228,7 +228,7 @@ export default function FinanceTrackerPage({ onCreated }) {
                 <div className="skeleton h-10 w-full" />
               </div>
             ) : fields.length === 0 ? (
-              <p className="text-xs text-slate-500">Tidak ada custom field aktif yang dikonfigurasi Admin.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Tidak ada custom field aktif yang dikonfigurasi Admin.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {fields.map((f) => {
@@ -237,11 +237,11 @@ export default function FinanceTrackerPage({ onCreated }) {
                   return (
                     <div key={f.id} className="form-control">
                       <label htmlFor={inputId} className="label py-1">
-                        <span className="label-text font-medium text-slate-700">
+                        <span className="label-text font-medium text-slate-700 dark:text-slate-200">
                           {f.field_label}
-                          {f.is_required ? <span className="text-red-600 ml-1">*</span> : null}
+                          {f.is_required ? <span className="text-red-600 dark:text-red-400 ml-1">*</span> : null}
                         </span>
-                        <span className="label-text-alt text-xs text-slate-400">
+                        <span className="label-text-alt text-xs text-slate-400 dark:text-slate-500">
                           {f.data_type} · {f.is_required ? 'Wajib' : 'Opsional'}
                         </span>
                       </label>
@@ -302,7 +302,7 @@ export default function FinanceTrackerPage({ onCreated }) {
       <div className="lg:col-span-4 space-y-4">
         <div className="bg-base-100 border border-base-300 rounded-xl p-6 space-y-3">
           <h3 className="font-display text-sm font-bold text-base-content">Aturan Pencatatan</h3>
-          <ul className="text-xs text-slate-600 space-y-2 list-disc pl-4">
+          <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4">
             <li>Nominal wajib bilangan bulat positif (&gt; 0), tanpa desimal.</li>
             <li>Setiap transaksi otomatis mendapat UUID unik yang tidak dapat dihapus.</li>
             <li>Bila terjadi kesalahan input setelah disimpan, gunakan fitur Lapor Salah Input agar dikoreksi oleh Admin.</li>
@@ -317,14 +317,14 @@ export default function FinanceTrackerPage({ onCreated }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-emerald-50 border border-emerald-200 rounded-xl p-5 space-y-2"
+              className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-xl p-5 space-y-2"
               data-testid="tx-receipt"
             >
-              <div className="flex items-center gap-2 text-emerald-800 font-semibold text-sm">
+              <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-semibold text-sm">
                 <CheckCircle2 className="w-4 h-4" />
                 Transaksi Berhasil Dicatat
               </div>
-              <div className="text-xs text-emerald-900 space-y-1">
+              <div className="text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
                 <p>
                   Tipe: <span className="font-semibold">{lastCreated.type}</span>
                 </p>

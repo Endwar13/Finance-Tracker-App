@@ -87,14 +87,14 @@ export default function CustomFieldsPage() {
       {/* Create Custom Field Form */}
       <div className="lg:col-span-4 bg-base-100 border border-base-300 rounded-xl p-6">
         <h2 className="font-display text-base font-bold text-base-content mb-1">Tambah Field Dinamis</h2>
-        <p className="text-xs text-slate-500 mb-5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
           Field aktif otomatis tampil pada formulir Catat Transaksi dan disimpan ke kolom JSONB.
         </p>
 
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="form-control">
             <label htmlFor="cf-new-label" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-700">Nama Field</span>
+              <span className="label-text text-xs font-medium text-slate-700 dark:text-slate-200">Nama Field</span>
             </label>
             <input
               id="cf-new-label"
@@ -109,7 +109,7 @@ export default function CustomFieldsPage() {
 
           <div className="form-control">
             <label htmlFor="cf-new-type" className="label py-1">
-              <span className="label-text text-xs font-medium text-slate-700">Tipe Data</span>
+              <span className="label-text text-xs font-medium text-slate-700 dark:text-slate-200">Tipe Data</span>
             </label>
             <select
               id="cf-new-type"
@@ -130,7 +130,7 @@ export default function CustomFieldsPage() {
               checked={newRequired}
               onChange={(e) => setNewRequired(e.target.checked)}
             />
-            <span className="text-sm text-slate-700">Wajib diisi saat input transaksi</span>
+            <span className="text-sm text-slate-700 dark:text-slate-200">Wajib diisi saat input transaksi</span>
           </label>
 
           <button type="submit" className="btn btn-primary btn-sm w-full" disabled={creating}>
@@ -144,7 +144,7 @@ export default function CustomFieldsPage() {
       <div className="lg:col-span-8 bg-base-100 border border-base-300 rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-base-300">
           <h2 className="font-display text-base font-bold text-base-content">Daftar Skema Field Organisasi</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Field yang dinonaktifkan tidak muncul pada input baru, namun nilai historisnya tetap aman pada riwayat transaksi lama.
           </p>
         </div>
@@ -156,11 +156,11 @@ export default function CustomFieldsPage() {
             ))}
           </div>
         ) : fields.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500">Belum ada custom field yang dibuat.</div>
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">Belum ada custom field yang dibuat.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="table table-sm w-full">
-              <thead className="bg-base-200 text-slate-600 text-xs">
+              <thead className="bg-base-200 text-slate-600 dark:text-slate-300 text-xs">
                 <tr>
                   <th>Nama Field</th>
                   <th>Key</th>
@@ -204,8 +204,8 @@ export default function CustomFieldsPage() {
                         <span className="font-medium text-sm text-base-content">{f.field_label}</span>
                       )}
                     </td>
-                    <td className="font-mono text-xs text-slate-500">{f.field_key}</td>
-                    <td className="text-xs text-slate-700">{f.data_type}</td>
+                    <td className="font-mono text-xs text-slate-500 dark:text-slate-400">{f.field_key}</td>
+                    <td className="text-xs text-slate-700 dark:text-slate-200">{f.data_type}</td>
                     <td>
                       <button
                         type="button"
@@ -216,7 +216,7 @@ export default function CustomFieldsPage() {
                       </button>
                     </td>
                     <td className="text-xs font-semibold">
-                      <span className={f.is_active ? 'text-emerald-700' : 'text-slate-400'}>
+                      <span className={f.is_active ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500'}>
                         {f.is_active ? 'Aktif' : 'Nonaktif'}
                       </span>
                     </td>
@@ -236,8 +236,8 @@ export default function CustomFieldsPage() {
                         type="button"
                         className={`btn btn-xs ${
                           f.is_active
-                            ? 'btn-outline border-slate-300 text-slate-700'
-                            : 'btn-outline border-emerald-300 text-emerald-700'
+                            ? 'btn-outline border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200'
+                            : 'btn-outline border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400'
                         }`}
                         onClick={() => handleToggle(f, { is_active: !f.is_active })}
                       >

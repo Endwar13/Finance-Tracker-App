@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.jsx';
+import ThemeToggle from './ThemeToggle.jsx';
 
 export default function DashboardLayout({ activeTab, onSelectTab, pendingCorrectionsCount, children }) {
   const { user, logout } = useAuth();
@@ -61,17 +62,18 @@ export default function DashboardLayout({ activeTab, onSelectTab, pendingCorrect
               <Menu className="w-5 h-5" />
             </label>
             <div className="min-w-0">
-              <p className="text-xs text-slate-500 truncate">{user?.organization_name}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user?.organization_name}</p>
               <h1 className="font-display text-base sm:text-lg font-bold text-base-content truncate leading-tight">
                 {activeTitle}
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden sm:inline text-xs text-slate-500 whitespace-nowrap">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <span className="hidden sm:inline text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
               {user?.username} · {user?.role}
             </span>
+            <ThemeToggle />
             {canCreateTx ? (
               <button
                 type="button"
@@ -112,7 +114,7 @@ export default function DashboardLayout({ activeTab, onSelectTab, pendingCorrect
                 <p className="font-display text-base font-bold text-base-content leading-tight whitespace-nowrap">
                   KasLedger
                 </p>
-                <p className="text-xs text-slate-500 truncate">{user?.organization_name}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user?.organization_name}</p>
               </div>
             </div>
 
@@ -127,23 +129,25 @@ export default function DashboardLayout({ activeTab, onSelectTab, pendingCorrect
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleNavClick(item.id)}
                     className={`relative w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left whitespace-nowrap ${
-                      isActive ? 'text-primary font-semibold' : 'text-slate-600 hover:bg-base-200 hover:text-base-content'
+                      isActive
+                        ? 'text-primary font-semibold'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-base-200 hover:text-base-content'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="sidebar-active-indicator"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 rounded-lg bg-sky-50 -z-0"
+                        className="absolute inset-0 rounded-lg bg-sky-50 dark:bg-sky-950/60 -z-0"
                         aria-hidden="true"
                       />
                     )}
                     <span className="relative z-10 flex items-center gap-2.5 min-w-0">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary' : 'text-slate-400 dark:text-slate-500'}`} />
                       <span className="truncate">{item.label}</span>
                     </span>
                     {typeof item.count === 'number' && item.count > 0 && (
-                      <span className="relative z-10 text-xs font-mono font-semibold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">
+                      <span className="relative z-10 text-xs font-mono font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/50 px-1.5 py-0.5 rounded">
                         {item.count}
                       </span>
                     )}
@@ -156,14 +160,14 @@ export default function DashboardLayout({ activeTab, onSelectTab, pendingCorrect
           <div className="border-t border-base-300 pt-4 mt-6 space-y-3">
             <div className="px-2">
               <p className="text-sm font-semibold text-base-content truncate">{user?.username}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Role: {user?.role}
               </p>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="btn btn-ghost btn-sm w-full justify-start text-red-600 hover:bg-red-50"
+              className="btn btn-ghost btn-sm w-full justify-start text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
             >
               <LogOut className="w-4 h-4" />
               Keluar

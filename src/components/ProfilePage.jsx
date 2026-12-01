@@ -49,20 +49,20 @@ export default function ProfilePage() {
         <h2 className="font-display text-lg font-bold text-base-content">Informasi Akun &amp; Organisasi</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm border-t border-base-300 pt-4">
           <div>
-            <p className="text-xs text-slate-500">Organisasi</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Organisasi</p>
             <p className="font-semibold text-base-content mt-0.5">{user?.organization_name}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Username</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Username</p>
             <p className="font-semibold text-base-content mt-0.5">{user?.username}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Role</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Role</p>
             <p className="font-semibold text-primary mt-0.5">{user?.role}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Email Admin Organisasi</p>
-            <p className="font-mono text-xs text-slate-700 mt-1">{user?.admin_email || '-'}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Email Admin Organisasi</p>
+            <p className="font-mono text-xs text-slate-700 dark:text-slate-200 mt-1">{user?.admin_email || '-'}</p>
           </div>
         </div>
       </div>
@@ -70,22 +70,22 @@ export default function ProfilePage() {
       <div className="bg-base-100 border border-base-300 rounded-xl p-6 space-y-4">
         <div>
           <h3 className="font-display text-base font-bold text-base-content">Penautan Akun Google (OAuth)</h3>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             Tautkan akun Google Anda agar dapat langsung login menggunakan tombol Sign in with Google di halaman masuk.
           </p>
         </div>
 
         {user?.google_email ? (
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-emerald-50 border border-emerald-200 rounded-lg p-4">
-            <div className="flex items-center gap-2.5 text-sm text-emerald-900">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-lg p-4">
+            <div className="flex items-center gap-2.5 text-sm text-emerald-900 dark:text-emerald-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>
                 Tertaut ke <strong className="font-mono text-xs">{user.google_email}</strong>
               </span>
             </div>
             <button
               type="button"
-              className="btn btn-outline btn-sm border-red-300 text-red-600 hover:bg-red-50"
+              className="btn btn-outline btn-sm border-red-300 dark:border-red-700 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
               disabled={busy}
               onClick={handleUnlinkGoogle}
             >
@@ -101,10 +101,10 @@ export default function ProfilePage() {
             </button>
 
             {oauthInfo && (
-              <div role="alert" className="alert bg-sky-50 border border-sky-200 text-slate-800 text-xs flex flex-col items-start gap-1">
-                <p className="font-semibold text-sky-900">Google OAuth Belum Dikonfigurasi</p>
+              <div role="alert" className="alert bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-slate-800 dark:text-slate-200 text-xs flex flex-col items-start gap-1">
+                <p className="font-semibold text-sky-900 dark:text-sky-200">Google OAuth Belum Dikonfigurasi</p>
                 <p>{oauthInfo.message}</p>
-                <p className="font-mono text-[11px] bg-white px-2 py-1 rounded border border-sky-200 break-all">
+                <p className="font-mono text-[11px] bg-white dark:bg-base-200 px-2 py-1 rounded border border-sky-200 dark:border-sky-800 break-all">
                   Redirect URI: {oauthInfo.redirectUri}
                 </p>
               </div>

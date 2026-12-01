@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { apiRequest } from './utils/api.js';
 import AuthScreen from './components/AuthScreen.jsx';
 import DashboardLayout from './components/DashboardLayout.jsx';
@@ -59,7 +60,7 @@ function AppShell() {
           className="flex flex-col items-center gap-3"
         >
           <span className="loading loading-spinner loading-lg text-primary" />
-          <p className="text-sm text-slate-500">Memuat sesi organisasi...</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Memuat sesi organisasi...</p>
         </motion.div>
       </div>
     );
@@ -122,11 +123,13 @@ function AppShell() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <ToastProvider>
-        <AuthProvider>
-          <AppShell />
-        </AuthProvider>
-      </ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <AppShell />
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </MotionConfig>
   );
 }

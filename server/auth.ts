@@ -6,7 +6,19 @@ import { getSupabase, isUuid } from './db.ts';
 const EPHEMERAL_FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
 
 function getJwtSecret(): string {
-  return process.env.SUPABASE_JWT_SECRET || process.env.JWT_SECRET || EPHEMERAL_FALLBACK_SECRET;
+  if (process.env.SUPABASE_JWT_SECRET?.trim()) {
+    return process.env.SUPABASE_JWT_SECRET.trim();
+  }
+  if (process.env.JWT_SECRET?.trim()) {
+    return process.env.JWT_SECRET.trim();
+  }
+  if (process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()) {
+    return crypto
+      .createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY.trim())
+      .update('kasledger-session-signing-v1')
+      .digest('hex');
+  }
+  return EPHEMERAL_FALLBACK_SECRET;
 }
 
 export type Role = 'Admin' | 'Leader' | 'User';
@@ -46,39 +58,63 @@ export function verifyAuthToken(token: string): AuthClaims | null {
   }
 }
 
-export function parseCookie(cookieHeader: string | undefined, name: string): string | null {
-  if (!cookieHeader) return null;
+export function parseAllCookies(cookieHeader: string | undefined, name: string): string[] {
+  if (!cookieHeader) return [];
+  const results: string[] = [];
   const parts = cookieHeader.split(';');
   for (const part of parts) {
     const idx = part.indexOf('=');
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
     if (key === name) {
-      return decodeURIComponent(part.slice(idx + 1).trim());
+      try {
+        results.push(decodeURIComponent(part.slice(idx + 1).trim()));
+      } catch {
+        results.push(part.slice(idx + 1).trim());
+      }
     }
   }
-  return null;
+  return results;
+}
+
+export function parseCookie(cookieHeader: string | undefined, name: string): string | null {
+  const all = parseAllCookies(cookieHeader, name);
+  return all.length > 0 ? all[0] : null;
+}
+
+export function isHttpsRequest(req: Request): boolean {
+  if (req.secure) return true;
+  const xfProto = String(req.headers['x-forwarded-proto'] || '').toLowerCase();
+  if (xfProto.includes('https')) return true;
+  if (String(req.headers['x-forwarded-ssl'] || '').toLowerCase() === 'on') return true;
+  const origin = String(req.headers.origin || '').toLowerCase();
+  if (origin.startsWith('https://')) return true;
+  const referer = String(req.headers.referer || '').toLowerCase();
+  if (referer.startsWith('https://')) return true;
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase();
+  if (host.includes('.run.app')) return true;
+  return false;
 }
 
 export function setSessionCookie(req: Request, res: Response, token: string): void {
-  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  const isHttps = isHttpsRequest(req);
   res.cookie('ft_session', token, {
     httpOnly: true,
-    secure: Boolean(isHttps),
+    secure: isHttps,
     sameSite: isHttps ? 'none' : 'lax',
-    partitioned: Boolean(isHttps),
+    partitioned: isHttps,
     maxAge: 12 * 60 * 60 * 1000,
     path: '/',
   });
 }
 
 export function clearSessionCookie(req: Request, res: Response): void {
-  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  const isHttps = isHttpsRequest(req);
   res.clearCookie('ft_session', {
     httpOnly: true,
-    secure: Boolean(isHttps),
+    secure: isHttps,
     sameSite: isHttps ? 'none' : 'lax',
-    partitioned: Boolean(isHttps),
+    partitioned: isHttps,
     path: '/',
   });
 }
@@ -91,8 +127,11 @@ export async function authenticateRequest(req: Request, res: Response): Promise<
   if (authHeader && authHeader.startsWith('Bearer ')) {
     token = authHeader.slice(7).trim();
   } else {
-    token = parseCookie(req.headers.cookie, 'ft_session');
-    usedCookie = Boolean(token);
+    const cookieCandidates = parseAllCookies(req.headers.cookie, 'ft_session');
+    if (cookieCandidates.length > 0) {
+      usedCookie = true;
+      token = cookieCandidates.find((c) => Boolean(verifyAuthToken(c))) || cookieCandidates[0];
+    }
   }
 
   if (!token) {
